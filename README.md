@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inventra Management System
 
-## Getting Started
+Inventra is a modern, comprehensive inventory and stock management system built with state-of-the-art web technologies. It allows businesses to track their product stock, sales, purchases, and expenses from a single, centralized dashboard.
 
-First, run the development server:
+![Inventra Management System Preview](./client/public/screen.gif)
 
+*A preview of the Inventra Management System in action.*
+
+## 🚀 Features
+
+- **Advanced Dashboard**: Visualization of sales summaries, popular products, and key financial metrics.
+- **Inventory Management**: Full list view of products with stock levels, prices, and ratings.
+- **Product Tracking**: Seamlessly add new products and monitor detailed stock updates.
+- **User Management**: Overview of registered system users.
+- **Expense Analysis**: Categorized pie charts and time-series analysis for expense tracking.
+- **Dark Mode**: Fully integrated dark and light theme support for a modern user experience.
+
+## 🛠️ Technology Stack
+
+### Frontend
+- **Next.js 15+** (App Router)
+- **React 19**
+- **Redux Toolkit** (State Management)
+- **RTK Query** (Data Fetching)
+- **Tailwind CSS** (Styling)
+- **Material UI Data Grid** (Table Management)
+- **Recharts** (Data Visualization)
+- **Lucide React** (Icons)
+
+### Backend
+- **Node.js & Express**
+- **Prisma ORM**
+- **PostgreSQL** (Database)
+- **TypeScript**
+
+## 📦 Installation & Setup
+
+Follow these steps to get the project running in your local environment:
+
+### 1. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/inventra-management.git
+cd inventra-management
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Backend Setup
+```bash
+cd server
+npm install
+# Create a .env file and add your database connection string
+# Example: DATABASE_URL="postgresql://user:password@localhost:5432/inventra"
+npx prisma generate
+npx prisma db push
+npm run seed  # To populate the database with sample data
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Frontend Setup
+```bash
+cd client
+npm install
+# Create a .env.local file
+# NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📝 License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.
